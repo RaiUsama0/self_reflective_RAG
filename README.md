@@ -3,7 +3,19 @@
 MSc dissertation project — Rai Usama, Keele University (CSC-44120).
 Supervisor: Marco Ortolani.
 
-Current status: environment, data pipeline, three experimental arms (baseline, retrieval-only, self-reflective), and the custom FEVER-like knowledge-base benchmark are implemented, and human validation of the verifier has been done. The full FEVER n=200 comparison — including statistical significance testing — has been run. Still to do: the equivalent full-scale HotpotQA n=200 comparison. An independently-configurable verifier ("Experiment B") is out of scope for this dissertation; the verifier always uses the same model as the generator.
+## Evaluation results
+
+The dissertation compared three pipelines: Baseline RAG, Retrieval-Only RAG, and Self-Reflective RAG. The evaluation covered FEVER (200 examples), HotpotQA (200 questions), and a supplementary custom knowledge base (24 examples). The main experiments used the same model for generation and verification.
+
+| HotpotQA metric | Baseline | Retrieval-Only | Self-Reflective |
+| --- | ---: | ---: | ---: |
+| Claims supported by retrieved evidence | 67.6% | 73.9% | 79.0% |
+| Measured hallucination rate | 29.5% | 24.5% | 19.5% |
+| Answer recall | 60.5% | 64.5% | 69.5% |
+| Average LLM calls per question | 1.00 | 1.52 | 5.06 |
+| Average latency per question | 5.45 s | 6.09 s | 8.55 s |
+
+On HotpotQA, expanding retrieval accounted for half of the 10-percentage-point drop in measured hallucination rate. Adding claim verification and targeted re-retrieval accounted for the other half, with higher latency and more LLM calls. On FEVER, Self-Reflective RAG improved claim support compared with the baseline, but verdict accuracy stayed at 71.5% and the reduction in hallucination rate was not statistically significant.
 
 ## Experimental arms
 
